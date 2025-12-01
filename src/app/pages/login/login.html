@@ -1,0 +1,239 @@
+<div
+  class="min-h-screen relative overflow-hidden bg-slate-950 flex items-center justify-center px-4 py-10 font-sans"
+>
+  <!-- Capa base: gradiente -->
+  <div class="absolute inset-0 bg-gradient-to-br from-white via-gray-50 to-gray-100"></div>
+
+  <!-- Textura tipo grid -->
+  <div
+    class="pointer-events-none absolute inset-0 opacity-[0.08]"
+    style="
+      background-image: linear-gradient(
+          to right,
+          rgba(148, 163, 184, 0.3) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          to bottom,
+          rgba(148, 163, 184, 0.3) 1px,
+          transparent 1px
+        );
+      background-size: 40px 40px;
+    "
+  ></div>
+
+  <!-- Blob rojo superior -->
+  <div
+    class="pointer-events-none absolute -top-40 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-uta-red/45 blur-3xl"
+  ></div>
+
+  <!-- Blob oscuro inferior -->
+  <div
+    class="pointer-events-none absolute -bottom-40 -left-24 h-80 w-80 bg-gray-300/40 blur-3xl"
+  ></div>
+
+  <!-- Forma rotada -->
+  <div
+    class="pointer-events-none absolute -right-40 top-1/4 h-96 w-80 rotate-12 rounded-3xl bg-gradient-to-br from-uta-red/30 via-transparent to-gray-300/50 blur-xl"
+  ></div>
+
+  <!-- Círculos de borde -->
+  <div
+    class="pointer-events-none absolute top-10 left-6 h-16 w-16 rounded-full border border-uta-red/40"
+  ></div>
+  <div
+    class="pointer-events-none absolute top-16 left-16 h-10 w-10 rounded-full border border-uta-red/60"
+  ></div>
+
+  <!-- CONTENEDOR LOGIN -->
+  <div
+    class="relative z-10 w-full max-w-md sm:max-w-lg mx-auto bg-white/90 backdrop-blur-2xl rounded-3xl border border-white/70 shadow-[0_22px_50px_rgba(15,23,42,0.7)] px-5 py-6 sm:px-7 sm:py-7 md:px-8 md:py-8"
+  >
+    <!-- Encabezado con logos -->
+    <div class="flex items-center justify-center gap-4 sm:gap-6 mb-6 sm:mb-7">
+      <div
+        class="h-14 w-24 sm:h-16 sm:w-28 flex items-center justify-center rounded-xl bg-slate-100/80 border border-slate-200 shadow-sm overflow-hidden"
+      >
+        <img
+          src="assets/img/uta-logo.jpg"
+          alt="Logo UTA"
+          class="max-h-12 w-auto object-contain"
+        />
+      </div>
+      <div
+        class="h-14 w-24 sm:h-16 sm:w-28 flex items-center justify-center rounded-xl bg-slate-100/80 border border-slate-200 shadow-sm overflow-hidden"
+      >
+        <img
+          src="assets/img/feue-logo.jpg"
+          alt="Logo FEUE"
+          class="max-h-12 w-auto object-contain"
+        />
+      </div>
+    </div>
+
+    <!-- Tarjeta de login -->
+    <div class="space-y-5 sm:space-y-6">
+      <div class="text-center">
+        <p
+          class="inline-flex items-center gap-2 rounded-full border border-uta-red/30 bg-uta-red/10 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-uta-red mb-2"
+        >
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-uta-red"></span>
+          Plataforma de votación
+        </p>
+
+        <h1
+          class="text-xl sm:text-2xl font-extrabold text-uta-dark tracking-[0.14em] uppercase"
+        >
+          Elecciones Estudiantiles
+        </h1>
+        <h2 class="mt-1 text-xs sm:text-sm text-slate-600">
+          FEUE · Universidad Técnica de Ambato
+        </h2>
+      </div>
+
+      <form
+        [formGroup]="loginForm"
+        (ngSubmit)="onSubmit()"
+        novalidate
+        class="space-y-4 sm:space-y-5"
+      >
+        <!-- EMAIL -->
+        <div
+          class="space-y-1.5"
+          [class]="
+            'space-y-1.5 ' +
+            (emailControl?.invalid &&
+            (emailControl?.touched || emailControl?.dirty)
+              ? 'text-red-600'
+              : '')
+          "
+        >
+          <label
+            for="email"
+            class="block text-xs sm:text-sm font-medium text-slate-700"
+          >
+            Correo institucional
+          </label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="ejemplo@uta.edu.ec"
+            class="w-full rounded-xl border px-3 py-2.5 text-sm sm:text-base text-slate-900 placeholder-slate-400 outline-none transition-all border-slate-200 bg-white/90 focus:border-uta-red focus:ring-2 focus:ring-uta-red/40"
+            [class.border-red-500]="
+              emailControl?.invalid &&
+              (emailControl?.touched || emailControl?.dirty)
+            "
+          />
+
+          <div
+            class="mt-1 text-[0.7rem] sm:text-xs text-red-600"
+            *ngIf="
+              emailControl?.hasError('required') &&
+              (emailControl?.touched || emailControl?.dirty)
+            "
+          >
+            El correo es obligatorio.
+          </div>
+          <div
+            class="mt-1 text-[0.7rem] sm:text-xs text-red-600"
+            *ngIf="
+              emailControl?.hasError('email') &&
+              (emailControl?.touched || emailControl?.dirty)
+            "
+          >
+            Ingrese un correo válido.
+          </div>
+        </div>
+
+        <!-- CÉDULA -->
+        <div
+          class="space-y-1.5"
+          [class]="
+            'space-y-1.5 ' +
+            (cedulaControl?.invalid &&
+            (cedulaControl?.touched || cedulaControl?.dirty)
+              ? 'text-red-600'
+              : '')
+          "
+        >
+          <label
+            for="cedula"
+            class="block text-xs sm:text-sm font-medium text-slate-700"
+          >
+            Cédula de identidad
+          </label>
+          <input
+            id="cedula"
+            type="text"
+            maxlength="10"
+            formControlName="cedula"
+            placeholder="Ingrese su cédula"
+            class="w-full rounded-xl border px-3 py-2.5 text-sm sm:text-base text-slate-900 placeholder-slate-400 outline-none transition-all border-slate-200 bg-white/90 focus:border-uta-red focus:ring-2 focus:ring-uta-red/40"
+            [class.border-red-500]="
+              cedulaControl?.invalid &&
+              (cedulaControl?.touched || cedulaControl?.dirty)
+            "
+          />
+
+          <div
+            class="mt-1 text-[0.7rem] sm:text-xs text-red-600"
+            *ngIf="
+              cedulaControl?.hasError('required') &&
+              (cedulaControl?.touched || cedulaControl?.dirty)
+            "
+          >
+            La cédula es obligatoria.
+          </div>
+
+          <div
+            class="mt-1 text-[0.7rem] sm:text-xs text-red-600"
+            *ngIf="
+              (cedulaControl?.hasError('minlength') ||
+                cedulaControl?.hasError('maxlength')) &&
+              (cedulaControl?.touched || cedulaControl?.dirty)
+            "
+          >
+            La cédula debe tener 10 dígitos.
+          </div>
+
+          <div
+            class="mt-1 text-[0.7rem] sm:text-xs text-red-600"
+            *ngIf="
+              cedulaControl?.hasError('pattern') &&
+              (cedulaControl?.touched || cedulaControl?.dirty)
+            "
+          >
+            La cédula solo debe contener números.
+          </div>
+        </div>
+
+        <!-- ERROR GENERAL -->
+        <div
+          *ngIf="errorMessage"
+          class="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-[0.75rem] sm:text-xs text-red-700"
+        >
+          {{ errorMessage }}
+        </div>
+
+        <!-- BOTÓN -->
+        <button
+          type="submit"
+          class="w-full inline-flex items-center justify-center rounded-full border border-uta-red/60 bg-uta-red px-4 py-2.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-white shadow-lg shadow-uta-red/30 transition-all disabled:cursor-not-allowed disabled:opacity-60 hover:bg-uta-dark hover:border-uta-dark"
+          [disabled]="isSubmitting || loginForm.invalid"
+        >
+          <span *ngIf="!isSubmitting">Ingresar al sistema</span>
+          <span *ngIf="isSubmitting">Validando...</span>
+        </button>
+      </form>
+
+      <p
+        class="text-center text-[0.7rem] sm:text-xs text-slate-500 mt-2 sm:mt-3"
+      >
+        Plataforma oficial de votación estudiantil.
+        <br />
+        <span class="font-semibold text-uta-red">FEUE · UTA</span>
+      </p>
+    </div>
+  </div>
+</div>

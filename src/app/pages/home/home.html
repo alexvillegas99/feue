@@ -1,0 +1,322 @@
+<div
+  class="min-h-screen relative overflow-hidden bg-slate-950 flex items-center justify-center px-4 py-10 font-sans"
+>
+
+  <!-- 🌫 FONDO BASE -->
+  <div class="absolute inset-0 bg-gradient-to-br from-white via-gray-50 to-gray-100"></div>
+
+  <!-- 📐 Textura tipo grid -->
+  <div
+    class="pointer-events-none absolute inset-0 opacity-[0.08]"
+    style="
+      background-image: linear-gradient(to right, rgba(148,163,184,0.3) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148,163,184,0.3) 1px, transparent 1px);
+      background-size: 40px 40px;
+    "
+  ></div>
+
+  <!-- 🔥 Blob rojo superior -->
+  <div class="pointer-events-none absolute -top-40 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-uta-red/45 blur-3xl"></div>
+
+  <!-- ⚫ Blob oscuro inferior -->
+  <div class="pointer-events-none absolute -bottom-40 -left-24 h-80 w-80 rounded-full bg-uta-dark/50 blur-3xl"></div>
+
+  <!-- 🟥 Forma lateral -->
+  <div class="pointer-events-none absolute -right-40 top-1/4 h-96 w-80 rotate-12 rounded-3xl bg-gradient-to-br from-uta-red/30 via-transparent to-slate-500/40 blur-xl"></div>
+
+  <!-- 🔴 Círculos decorativos -->
+  <div class="pointer-events-none absolute top-10 left-6 h-16 w-16 rounded-full border border-uta-red/40"></div>
+  <div class="pointer-events-none absolute top-16 left-16 h-10 w-10 rounded-full border border-uta-red/60"></div>
+
+
+
+<!-- 🧑‍🎓 TARJETA FLOTANTE -->
+<!-- 🧑‍🎓 TARJETA USUARIO LOGUEADO -->
+<div *ngIf="user" class="absolute top-3 inset-x-0 flex justify-center px-4 z-20 sm:justify-end sm:right-4 sm:left-auto">
+
+  <div class="relative max-w-xs sm:max-w-sm rounded-2xl bg-white/90 border border-slate-200 shadow-lg px-4 py-3.5 flex items-start gap-3 backdrop-blur-xl">
+
+    <!-- 🔐 Botón Logout mejorado -->
+    <button
+      (click)="confirmLogout()"
+      class="absolute -top-3 -right-3 h-8 w-8 flex items-center justify-center
+             rounded-full bg-gradient-to-br from-red-500 to-red-700
+             text-white shadow-md hover:scale-105 transition-transform"
+      title="Cerrar sesión"
+    >
+      <!-- icono logout -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4v18h-4M11 17l4-4m0 0l-4-4m4 4H3"/>
+      </svg>
+    </button>
+
+    <!-- Avatar -->
+    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-uta-red to-uta-dark text-white text-sm font-semibold shadow-md">
+      {{ user.nombre?.charAt(0) }}
+    </div>
+
+    <div>
+      <p class="text-sm font-semibold text-slate-900 truncate">{{ user.nombre }}</p>
+      <p class="text-[0.75rem] text-slate-600 leading-tight font-mono">C.I.: {{ user.cedula }}</p>
+      <p class="text-[0.7rem] text-slate-500 truncate" title="{{ user.email }}">{{ user.email }}</p>
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+
+  <!-- 🏛 CONTENEDOR PRINCIPAL -->
+  <div
+    class="relative z-10 w-full max-w-4xl mx-auto
+           mt-16 sm:mt-0
+           bg-white/90 backdrop-blur-2xl rounded-3xl border border-white/70
+           shadow-[0_22px_50px_rgba(15,23,42,0.7)]
+           px-5 py-6 sm:px-7 sm:py-7 md:px-8 md:py-8"
+  >
+
+    <!-- 🏷 HEADER -->
+    <header class="text-center mb-6">
+      <p class="inline-flex items-center gap-2 rounded-full border border-uta-red/30 bg-uta-red/10 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-uta-red mb-3">
+        <span class="inline-block h-1.5 w-1.5 rounded-full bg-uta-red"></span>
+        Plataforma oficial · FEUE UTA
+      </p>
+
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-uta-dark tracking-[0.12em] uppercase">
+        Elecciones Estudiantiles
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-slate-600">
+        <!-- Texto cambia si ya solo hay certificado -->
+        <ng-container *ngIf="!canShowCertCard; else certificadoHeader">
+          Selecciona el tipo de elección al que deseas ingresar.
+        </ng-container>
+        <ng-template #certificadoHeader>
+          Descarga tu certificado oficial de votación.
+        </ng-template>
+      </p>
+    </header>
+
+
+    <!-- 🗳 OPCIONES DE ELECCIÓN (solo si aún no procede certificado) -->
+    <section
+      *ngIf="!canShowCertCard"
+      class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mb-4"
+    >
+
+      <!-- 🔹 ORGANISMO CENTRAL -->
+      <article
+        class="group relative overflow-hidden rounded-2xl border p-4 sm:p-5 shadow-md transition-all duration-200 cursor-pointer
+               bg-white border-slate-200/70 hover:-translate-y-1 hover:shadow-2xl"
+        (click)="goOrganismoCentral()"
+        [class.opacity-60]="hasVotedOrg"
+        [class.cursor-not-allowed]="hasVotedOrg"
+        [class.bg-emerald-50]="hasVotedOrg"
+        [class.border-emerald-400]="hasVotedOrg"
+      >
+        <div
+          class="absolute inset-y-0 left-0 w-1"
+          [ngClass]="hasVotedOrg
+            ? 'bg-gradient-to-b from-emerald-500 to-emerald-700'
+            : 'bg-gradient-to-b from-uta-red to-uta-dark'"
+        ></div>
+
+        <div class="pl-4">
+          <div class="mb-3 flex items-center gap-3">
+            <div
+              class="flex h-11 w-11 items-center justify-center rounded-full text-white shadow-lg"
+              [ngClass]="hasVotedOrg
+                ? 'bg-gradient-to-br from-emerald-500 to-emerald-700'
+                : 'bg-gradient-to-br from-uta-red to-uta-dark'"
+            >
+              <span class="text-[0.7rem] font-bold tracking-[0.22em] uppercase">
+                OC
+              </span>
+            </div>
+
+            <div>
+              <h2 class="text-sm sm:text-base md:text-lg font-semibold text-slate-900">
+                Organismo Central
+              </h2>
+              <p class="mt-1 text-xs sm:text-sm text-slate-600">
+                Elección de la directiva general FEUE UTA.
+              </p>
+            </div>
+          </div>
+
+          <!-- Botón dinámico -->
+          <button
+            class="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] transition-colors border"
+            [ngClass]="hasVotedOrg
+              ? 'border-emerald-500 bg-emerald-600 text-white'
+              : 'border-uta-red/40 bg-uta-red/5 text-uta-dark group-hover:bg-uta-red group-hover:text-white group-hover:border-uta-red'"
+          >
+            <ng-container *ngIf="!hasVotedOrg; else votedOrg">
+              Ingresar
+            </ng-container>
+            <ng-template #votedOrg>
+              Voto registrado
+            </ng-template>
+
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" viewBox="0 0 20 20" fill="currentColor">
+              <path
+                *ngIf="!hasVotedOrg; else checkIcon"
+                fill-rule="evenodd"
+                d="M10.293 3.293a1 1 0 011.414 0l5 5a.997.997 0 01.083.094l.007.01a1.003 1.003 0 01.203.597v.012a1 1 0 01-.293.707l-5 5a1 1 0 11-1.414-1.414L13.586 11H4a1 1 0 110-2h9.586l-3.293-3.293a1 1 0 010-1.414z"
+                clip-rule="evenodd"
+              />
+              <ng-template #checkIcon>
+                <path
+                  fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-7.25 7.25a1 1 0 01-1.414 0l-3.25-3.25a1 1 0 111.414-1.414L8.5 11.836l6.543-6.543a1 1 0 011.414 0z"
+                  clip-rule="evenodd"
+                />
+              </ng-template>
+            </svg>
+          </button>
+        </div>
+      </article>
+
+
+      <!-- 🔹 ASO ESCUELA -->
+      <article
+        *ngIf="hasAsoListas"
+        class="group relative overflow-hidden rounded-2xl border p-4 sm:p-5 shadow-md transition-all duration-200 cursor-pointer
+               bg-gradient-to-br from-slate-50 via-white to-slate-100 border-slate-200/70 hover:-translate-y-1 hover:shadow-2xl"
+        (click)="goAsoEscuela()"
+        [class.opacity-60]="isAsoBlocked || hasVotedAso"
+        [class.cursor-not-allowed]="isAsoBlocked || hasVotedAso"
+        [class.bg-emerald-50]="hasVotedAso"
+        [class.border-emerald-400]="hasVotedAso"
+      >
+        <div
+          class="absolute inset-y-0 left-0 w-1"
+          [ngClass]="hasVotedAso
+            ? 'bg-gradient-to-b from-emerald-500 to-emerald-700'
+            : 'bg-gradient-to-b from-uta-dark to-uta-red'"
+        ></div>
+
+        <div class="pl-4">
+          <div class="mb-3 flex items-center gap-3">
+            <div
+              class="flex h-11 w-11 items-center justify-center rounded-full text-white shadow-lg"
+              [ngClass]="hasVotedAso
+                ? 'bg-gradient-to-br from-emerald-500 to-emerald-700'
+                : 'bg-gradient-to-br from-uta-dark to-uta-red'"
+            >
+              <span class="text-[0.7rem] font-bold tracking-[0.22em] uppercase">
+                AE
+              </span>
+            </div>
+
+            <div>
+              <h2 class="text-sm sm:text-base md:text-lg font-semibold text-slate-900">
+                Aso Escuela
+              </h2>
+              <p class="mt-1 text-xs sm:text-sm text-slate-600">
+                Elecciones de representantes por carrera.
+              </p>
+            </div>
+          </div>
+
+          <!-- Botón dinámico -->
+          <button
+            class="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] transition-colors border"
+            [ngClass]="hasVotedAso
+              ? 'border-emerald-500 bg-emerald-600 text-white'
+              : 'border-slate-500/60 bg-slate-900/5 text-slate-800 group-hover:bg-slate-900 group-hover:text-white group-hover:border-slate-900'"
+          >
+            <ng-container *ngIf="!hasVotedAso && !isAsoBlocked; else asoState">
+              Ingresar
+            </ng-container>
+            <ng-template #asoState>
+              <ng-container *ngIf="hasVotedAso; else mustVoteOrg">
+                Voto registrado
+              </ng-container>
+              <ng-template #mustVoteOrg>
+                Debes votar en Organismo
+              </ng-template>
+            </ng-template>
+
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" viewBox="0 0 20 20" fill="currentColor">
+              <path
+                *ngIf="!hasVotedAso && !isAsoBlocked; else asoIcon"
+                fill-rule="evenodd"
+                d="M10.293 3.293a1 1 0 011.414 0l5 5a.997.997 0 01.083.094l.007.01a1.003 1.003 0 01.203.597v.012a1 1 0 01-.293.707l-5 5a1 1 0 11-1.414-1.414L13.586 11H4a1 1 0 110-2h9.586l-3.293-3.293a1 1 0 010-1.414z"
+                clip-rule="evenodd"
+              />
+              <ng-template #asoIcon>
+                <path
+                  *ngIf="hasVotedAso; else lockIcon"
+                  fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-7.25 7.25a1 1 0 01-1.414 0l-3.25-3.25a1 1 0 111.414-1.414L8.5 11.836l6.543-6.543a1 1 0 011.414 0z"
+                  clip-rule="evenodd"
+                />
+                <ng-template #lockIcon>
+                  <path
+                    fill-rule="evenodd"
+                    d="M10 2a3 3 0 00-3 3v2H6a2 2 0 00-2 2v6a2 2 0 002 2h8a2 2 0 002-2v-6a2 2 0 00-2-2h-1V5a3 3 0 00-3-3zM9 7V5a1 1 0 112 0v2H9z"
+                    clip-rule="evenodd"
+                  />
+                </ng-template>
+              </ng-template>
+            </svg>
+          </button>
+        </div>
+      </article>
+    </section>
+
+
+    <!-- 🔹 CERTIFICADO DIGITAL (solo cuando ya procede) -->
+    <section *ngIf="canShowCertCard" class="mb-4">
+      <article
+        class="group relative overflow-hidden rounded-2xl border border-emerald-300/70 bg-gradient-to-br from-emerald-50 via-white to-emerald-100 p-5 sm:p-6 shadow-md transition-all duration-200 hover:-translate-y-1 hover:shadow-2xl cursor-pointer"
+        (click)="descargarCertificado()"
+      >
+        <div class="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-emerald-500 to-emerald-700"></div>
+
+        <div class="pl-4">
+          <div class="mb-3 flex items-center gap-3">
+            <div class="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-emerald-700 text-white shadow-lg">
+              <span class="text-[0.6rem] font-bold tracking-[0.22em] uppercase">CD</span>
+            </div>
+
+            <div>
+              <h2 class="text-sm sm:text-base md:text-lg font-semibold text-slate-900">
+                Certificado Digital de Votación
+              </h2>
+              <p class="mt-1 text-xs sm:text-sm text-slate-600">
+                Haz clic para descargar tu certificado oficial en formato PDF.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="inline-flex items-center gap-1 rounded-full border border-emerald-500/60 bg-emerald-600/10 px-3 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-emerald-700 transition-colors group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-700"
+          >
+            Descargar certificado
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" viewBox="0 0 20 20" fill="currentColor">
+              <path
+                fill-rule="evenodd"
+                d="M3 4a1 1 0 011-1h12a1 1 0 011 1v5a1 1 0 11-2 0V5H5v10h4a1 1 0 110 2H4a1 1 0 01-1-1V4zm9.293 5.293a1 1 0 011.414 0L16 11.586V10a1 1 0 112 0v4a1 1 0 01-1 1h-4a1 1 0 110-2h1.586l-2.293-2.293a1 1 0 010-1.414z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </button>
+        </div>
+      </article>
+    </section>
+
+
+    <!-- 🔻 FOOTER -->
+    <footer class="pt-3 border-t border-slate-200/70">
+      <p class="text-center text-[0.7rem] sm:text-xs text-slate-500">
+        Plataforma oficial de votación ·
+        <span class="font-semibold text-uta-red">FEUE · UTA</span>
+      </p>
+    </footer>
+  </div>
+</div>
